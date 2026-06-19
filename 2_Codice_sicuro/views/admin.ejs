@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Pannello Admin</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1000px; margin: 40px auto; padding: 0 16px; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #f5f5f5; }
+    button { padding: 8px 12px; background: #b00020; color: white; border: none; cursor: pointer; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>Pannello Amministratore</h1>
+    <a href="/tasks">Torna ai task</a>
+  </nav>
+
+  <h2>Utenti registrati</h2>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Username</th>
+      <th>Ruolo</th>
+      <th>Azioni</th>
+    </tr>
+    <% users.forEach(u => { %>
+    <tr>
+      <td><%= u.id %></td>
+      <td><a href="/admin/users/<%= u.id %>"><%= u.username %></a></td>
+      <td><%= u.role %></td>
+      <td>
+        <% if (u.username !== user.username) { %>
+          <form method="POST" action="/admin/users/<%= u.id %>/delete">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit">Elimina</button>
+          </form>
+        <% } else { %>
+          <span>Account corrente</span>
+        <% } %>
+      </td>
+    </tr>
+    <% }) %>
+  </table>
+
+  <h2>Tutti i Task</h2>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>User ID</th>
+      <th>Titolo</th>
+      <th>Completato</th>
+    </tr>
+    <% tasks.forEach(t => { %>
+    <tr>
+      <td><a href="/tasks/<%= t.id %>"><%= t.id %></a></td>
+      <td><%= t.userId %></td>
+      <td><%= t.title %></td>
+      <td><%= t.done ? 'Sì' : 'No' %></td>
+    </tr>
+    <% }) %>
+  </table>
+</body>
+</html>

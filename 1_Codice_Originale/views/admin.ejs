@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Pannello Admin</title>
+  <style>
+    body { font-family: Arial; max-width: 900px; margin: 40px auto; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f5f5f5; }
+    button { padding: 6px 12px; background: #e24a4a; color: white; border: none; cursor: pointer; }
+    nav { display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>Pannello Amministratore</h2>
+    <a href="/tasks">← Torna ai task</a>
+  </nav>
+
+  <h3>Utenti registrati</h3>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Username</th>
+      <th>Password (hash)</th>
+      <th>Ruolo</th>
+      <th>Azioni</th>
+    </tr>
+    <% users.forEach(u => { %>
+    <tr>
+      <td><%= u.id %></td>
+      <td><a href="/admin/users/<%= u.id %>"><%= u.username %></a></td>
+      <!-- VULNERABILITÀ: l'hash della password è visibile nel pannello admin! -->
+      <td><code><%= u.password %></code></td>
+      <td><%= u.role %></td>
+      <td>
+        <% if (u.username !== 'admin') { %>
+        <form method="POST" action="/admin/users/<%= u.id %>/delete" style="display:inline">
+          <!-- VULNERABILITÀ: nessun token CSRF -->
+          <button type="submit">Elimina</button>
+        </form>
+        <% } %>
+      </td>
+    </tr>
+    <% }) %>
+  </table>
+
+  <h3>Tutti i Task</h3>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>User ID</th>
+      <th>Titolo</th>
+      <th>Completato</th>
+    </tr>
+    <% tasks.forEach(t => { %>
+    <tr>
+      <td><a href="/tasks/<%= t.id %>"><%= t.id %></a></td>
+      <td><%= t.user_id %></td>
+      <td><%= t.title %></td>
+      <td><%= t.done ? 'Sì' : 'No' %></td>
+    </tr>
+    <% }) %>
+  </table>
+</body>
+</html>

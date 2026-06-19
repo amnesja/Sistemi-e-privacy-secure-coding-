@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dettaglio Task</title>
+  <style>
+    body { font-family: Arial; max-width: 600px; margin: 40px auto; }
+    input, textarea { width: 100%; margin: 4px 0; padding: 8px; box-sizing: border-box; }
+    button { padding: 8px 16px; background: #4a90e2; color: white; border: none; cursor: pointer; margin: 2px; }
+    button.danger { background: #e24a4a; }
+  </style>
+</head>
+<body>
+  <h2>Dettaglio Task #<%= task.id %></h2>
+  <!-- VULNERABILITÀ: chiunque può accedere a /tasks/:id senza essere il proprietario (IDOR) -->
+
+  <form method="POST" action="/tasks/<%= task.id %>/update">
+    <label>Titolo</label>
+    <input type="text" name="title" value="<%= task.title %>">
+    <label>Descrizione</label>
+    <textarea name="description" rows="3"><%= task.description %></textarea>
+    <label>Note</label>
+    <!-- VULNERABILITÀ: valore non sanitizzato, possibile XSS reflected -->
+    <textarea name="note" rows="3"><%= task.note %></textarea>
+    <label>
+      <input type="checkbox" name="done" <%= task.done ? 'checked' : '' %>> Completato
+    </label>
+    <button type="submit">Salva modifiche</button>
+  </form>
+
+  <form method="POST" action="/tasks/<%= task.id %>/delete" style="margin-top:10px">
+    <button type="submit" class="danger">Elimina task</button>
+  </form>
+
+  <p><a href="/tasks">← Torna ai task</a></p>
+</body>
+</html>

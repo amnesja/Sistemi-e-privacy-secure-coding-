@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Registrazione</title>
+  <style>
+    body { font-family: Arial; max-width: 400px; margin: 80px auto; }
+    input { display: block; width: 100%; margin: 8px 0; padding: 8px; }
+    button { padding: 10px 20px; background: #4a90e2; color: white; border: none; cursor: pointer; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Registrazione</h2>
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+  <form method="POST" action="/register">
+    <label>Username</label>
+    <input type="text" name="username" required>
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <button type="submit">Registrati</button>
+  </form>
+  <p>Hai già un account? <a href="/login">Accedi</a></p>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "task-manager-insicuro",
+  "version": "1.0.0",
+  "description": "Task manager base generato da IA",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "md5": "^2.3.0"
+  }
+}

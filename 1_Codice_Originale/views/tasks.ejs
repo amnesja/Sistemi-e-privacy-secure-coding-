@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>I miei Task</title>
+  <style>
+    body { font-family: Arial; max-width: 800px; margin: 40px auto; }
+    .task { border: 1px solid #ddd; padding: 12px; margin: 8px 0; border-radius: 4px; }
+    .task.done { background: #f0f0f0; opacity: 0.6; }
+    input, textarea { width: 100%; margin: 4px 0; padding: 8px; box-sizing: border-box; }
+    button { padding: 8px 16px; background: #4a90e2; color: white; border: none; cursor: pointer; margin: 2px; }
+    button.danger { background: #e24a4a; }
+    nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>Task Manager — Ciao, <%= user.username %>!</h2>
+    <div>
+      <% if (user.role === 'admin') { %>
+        <a href="/admin">Pannello Admin</a> |
+      <% } %>
+      <a href="/logout">Logout</a>
+    </div>
+  </nav>
+
+  <h3>Nuovo Task</h3>
+  <form method="POST" action="/tasks">
+    <input type="text" name="title" placeholder="Titolo task" required>
+    <textarea name="description" placeholder="Descrizione" rows="2"></textarea>
+    <!-- VULNERABILITÀ: il campo note verrà renderizzato senza encoding (XSS) -->
+    <textarea name="note" placeholder="Note libere (es. <b>importante</b>)" rows="2"></textarea>
+    <button type="submit">Aggiungi Task</button>
+  </form>
+
+  <h3>I tuoi Task</h3>
+  <% if (tasks.length === 0) { %>
+    <p>Nessun task presente.</p>
+  <% } %>
+  <% tasks.forEach(task => { %>
+    <div class="task <%= task.done ? 'done' : '' %>">
+      <strong><a href="/tasks/<%= task.id %>"><%= task.title %></a></strong>
+      <p><%= task.description %></p>
+      <!-- VULNERABILITÀ: <%- %> renderizza HTML raw → XSS Stored -->
+      <p><em>Note:</em> <%- task.note %></p>
+      <form method="POST" action="/tasks/<%= task.id %>/update" style="display:inline">
+        <button type="submit">✏️ Modifica</button>
+      </form>
+      <form method="POST" action="/tasks/<%= task.id %>/delete" style="display:inline">
+        <!-- VULNERABILITÀ: nessun token CSRF -->
+        <button type="submit" class="danger">🗑️ Elimina</button>
+      </form>
+    </div>
+  <% }) %>
+</body>
+</html>

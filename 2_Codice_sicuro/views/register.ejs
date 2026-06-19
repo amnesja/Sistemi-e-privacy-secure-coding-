@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Registrazione</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 48px auto; padding: 0 16px; }
+    form { display: grid; gap: 12px; }
+    input, button { padding: 10px 12px; font: inherit; }
+    .error { color: #b00020; background: #fde7ea; padding: 10px 12px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Registrazione</h1>
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+  <form method="POST" action="/register">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>
+      Username
+      <input type="text" name="username" autocomplete="username" required>
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" autocomplete="new-password" required>
+    </label>
+    <button type="submit">Crea account</button>
+  </form>
+  <p><a href="/login">Hai già un account?</a></p>
+</body>
+</html>
